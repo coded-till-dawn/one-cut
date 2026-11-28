@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fold the paper. Make one straight cut. Match the daily pattern.">
+<title>One Cut — Daily paper puzzle</title>
+<link rel="stylesheet" href="style.css">
+<script src="puzzle.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="shell bar">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✂</span> One Cut</a>
+  <button class="secondary" id="help" type="button">How to play</button>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <div class="edition" id="edition"></div>
+    <h1>One <em>Cut.</em></h1>
+    <p>Fold the paper. Make one straight cut. Match the pattern.</p>
+  </section>
+  <div class="board">
+    <section class="card target" aria-labelledby="target-title">
+      <div class="card-head"><h2 id="target-title">Target</h2><span id="date"></span></div>
+      <canvas id="target" width="360" height="360" role="img"></canvas>
+      <div class="target-caption" id="puzzle-name"></div>
+    </section>
+    <section class="card workspace" aria-labelledby="paper-title">
+      <div class="card-head"><h2 id="paper-title">Your paper</h2><span id="fold-count"></span></div>
+      <canvas id="paper" width="560" height="560" role="img" aria-label="Paper on an eight by eight grid"></canvas>
+      <div class="workspace-foot"><button id="undo" class="secondary" type="button">Undo</button><button id="reset" class="secondary" type="button">New sheet</button><button class="primary cut-shortcut" id="cut-shortcut" type="button" hidden>Cut &amp; unfold</button></div>
+    </section>
+    <section class="card tools" aria-labelledby="tools-title">
+      <div class="card-head"><h2 id="tools-title">Tools</h2><button id="hint" class="text-button" type="button">Hint</button></div>
+      <div class="tool-body">
+        <div class="tool-switch" aria-label="Paper tool">
+          <button id="mode-fold" type="button" aria-pressed="true">Fold</button>
+          <button id="mode-cut" type="button" aria-pressed="false">Cut</button>
+        </div>
+        <div id="fold-controls">
+          <div class="field-pair">
+            <div><label for="axis">Crease direction</label>
+              <select id="axis"><option value="x">Vertical</option><option value="y">Horizontal</option></select></div>
+            <div><label for="crease">Grid line</label><select id="crease"></select></div>
+          </div>
+          <label for="side">Side to fold over</label>
+          <select id="side"></select>
+          <button class="primary" id="fold" type="button">Fold paper</button>
+        </div>
+        <div id="cut-controls" hidden>
+          <p>Pick two edge dots on the paper, or use the menus.</p>
+          <label for="start">Start point</label><select id="start"></select>
+          <label for="end">End point</label><select id="end"></select>
+          <button class="secondary flip" id="flip" type="button" aria-pressed="false">Flip scrap side</button>
+          <button class="primary" id="cut" type="button">Cut &amp; unfold</button>
+        </div>
+        <div id="result-controls" hidden>
+          <h3 id="result-title"></h3><p id="result-detail"></p>
+          <button id="retry" class="primary" type="button">Back to fold</button>
+        </div>
+        <p id="notice" role="status"></p>
+        <details class="solution" id="solution">
+          <summary>Show solution</summary>
+          <p>Start with a new sheet and follow these steps.</p>
+          <ol id="solution-steps"></ol>
+        </details>
+      </div>
+    </section>
+  </div>
+  <footer><span id="best"></span><span>New pattern at midnight UTC</span></footer>
+</main>
+<dialog id="rules">
+  <button id="close" class="secondary" type="button" aria-label="Close instructions">✕</button>
+  <h2>How to play</h2>
+  <p>Match the target by folding a square sheet along the grid. Choose a crease and the side that folds over it. You can make up to four folds.</p>
+  <p>Switch to Cut and pick two dots on the edge of the folded stack. Make one straight cut through every layer. The orange area is the paper you’ll discard. Flip the scrap side if needed.</p>
+  <p>Unfold to compare your result with the target. You can revise your folds or retry the cut. A new shared puzzle starts every day at midnight UTC.</p>
+</dialog>
+</body></html>
